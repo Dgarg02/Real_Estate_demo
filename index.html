@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeFinder India - Find Your Dream Home</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#ff6b35',
+secondary: '#e55a2b'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+</style>
+</head>
+<body class="bg-white">
+<!-- Header -->
+<header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+<div class="w-full px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-8">
+<div class="font-['Pacifico'] text-2xl text-primary">HomeFinder India</div>
+<nav class="hidden md:flex space-x-8">
+<a href="#" class="text-gray-700 hover:text-primary transition-colors">Home</a>
+<a href="#" class="text-gray-700 hover:text-primary transition-colors">Properties</a>
+<a href="#" class="text-gray-700 hover:text-primary transition-colors">About Us</a>
+<a href="#" class="text-gray-700 hover:text-primary transition-colors">Services</a>
+<a href="#" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-gray-700 hover:text-primary transition-colors whitespace-nowrap !rounded-button">Sign In</button>
+<button class="bg-primary text-white px-6 py-2 hover:bg-secondary transition-colors whitespace-nowrap !rounded-button">List Your Property</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center" style="background-image: url('https://readdy.ai/api/search-image?query=Modern%20Indian%20residential%20neighborhood%20with%20beautiful%20apartments%20and%20houses%2C%20gated%20community%2C%20clean%20streets%2C%20perfect%20lighting%2C%20professional%20real%20estate%20photography%20style%2C%20bright%20daylight%2C%20Indian%20architecture%20with%20contemporary%20elements%2C%20well-maintained%20gardens%2C%20premium%20residential%20complex%20in%20India%2C%20Indian%20urban%20development&width=1920&height=1080&seq=hero001&orientation=landscape'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-black bg-opacity-40"></div>
+<div class="relative z-10 w-full max-w-6xl mx-auto px-6 text-center text-white">
+<h1 class="text-5xl md:text-6xl font-bold mb-6">Find Your Dream Home in India</h1>
+<p class="text-xl mb-12 max-w-2xl mx-auto">India's most trusted real estate platform. From luxury apartments to affordable homes, find your perfect property with expert guidance and transparent deals across all major Indian cities.</p>
+<!-- Search Bar -->
+<div class="bg-white rounded-lg p-6 shadow-2xl max-w-4xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+<div class="text-left">
+<label class="block text-sm font-medium text-gray-700 mb-2">Property Type</label>
+<div class="relative">
+<button class="w-full bg-gray-50 border border-gray-200 text-gray-700 px-4 py-3 text-left flex items-center justify-between whitespace-nowrap !rounded-button">
+<span>All Types</span>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</button>
+</div>
+</div>
+<div class="text-left">
+<label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+<div class="relative">
+<input type="text" placeholder="Enter city or zip code" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 placeholder-gray-400 !rounded-button">
+<div class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 flex items-center justify-center">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+</div>
+</div>
+<div class="text-left">
+<label class="block text-sm font-medium text-gray-700 mb-2">Price Range</label>
+<div class="relative">
+<button class="w-full bg-gray-50 border border-gray-200 text-gray-700 px-4 py-3 text-left flex items-center justify-between whitespace-nowrap !rounded-button">
+<span>Any Price</span>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</button>
+</div>
+</div>
+<div class="text-left">
+<label class="block text-sm font-medium text-gray-700 mb-2">Bedrooms</label>
+<div class="relative">
+<button class="w-full bg-gray-50 border border-gray-200 text-gray-700 px-4 py-3 text-left flex items-center justify-between whitespace-nowrap !rounded-button">
+<span>Any</span>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</button>
+</div>
+</div>
+<div>
+<button class="w-full bg-primary text-white px-8 py-3 hover:bg-secondary transition-colors whitespace-nowrap !rounded-button">
+<div class="flex items-center justify-center space-x-2">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-search-line"></i>
+</div>
+<span>Search Properties</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Listings -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Featured Properties</h2>
+<p class="text-xl text-gray-600 max-w-2xl mx-auto">Discover our handpicked selection of premium properties available for sale and rent</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Property Card 1 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20modern%20house%20exterior%20with%20beautiful%20landscaping%2C%20contemporary%20architecture%2C%20large%20windows%2C%20elegant%20design%2C%20professional%20real%20estate%20photography%2C%20bright%20daylight%2C%20premium%20residential%20property%2C%20clean%20and%20spacious&width=400&height=300&seq=prop001&orientation=landscape" alt="Property" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 text-sm font-medium rounded-full">Featured</div>
+<div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-heart-line text-gray-600"></i>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<span class="text-2xl font-bold text-primary">₹1.2 Cr</span>
+<span class="text-sm text-gray-500">For Sale</span>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 mb-2">Premium 3BHK Apartment</h3>
+<p class="text-gray-600 mb-4 flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+Bandra West, Mumbai, Maharashtra
+</p>
+<div class="flex items-center space-x-6 text-sm text-gray-600 mb-6">
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-hotel-bed-line"></i>
+</div>
+<span>4 Beds</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-drop-line"></i>
+</div>
+<span>3 Baths</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-ruler-line"></i>
+</div>
+<span>2,800 sqft</span>
+</div>
+</div>
+<button class="w-full bg-gray-900 text-white py-3 hover:bg-gray-800 transition-colors whitespace-nowrap !rounded-button">View Details</button>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Elegant%20townhouse%20with%20brick%20facade%2C%20traditional%20architecture%2C%20well-maintained%20front%20yard%2C%20professional%20real%20estate%20photography%2C%20bright%20daylight%2C%20upscale%20residential%20neighborhood%2C%20charming%20exterior%20design&width=400&height=300&seq=prop002&orientation=landscape" alt="Property" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-heart-line text-gray-600"></i>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<span class="text-2xl font-bold text-primary">₹55,000/mo</span>
+<span class="text-sm text-gray-500">For Rent</span>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 mb-2">Luxury Duplex Villa</h3>
+<p class="text-gray-600 mb-4 flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+DLF Phase 2, Gurgaon, Haryana
+</p>
+<div class="flex items-center space-x-6 text-sm text-gray-600 mb-6">
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-hotel-bed-line"></i>
+</div>
+<span>3 Beds</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-drop-line"></i>
+</div>
+<span>2 Baths</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-ruler-line"></i>
+</div>
+<span>1,950 sqft</span>
+</div>
+</div>
+<button class="w-full bg-gray-900 text-white py-3 hover:bg-gray-800 transition-colors whitespace-nowrap !rounded-button">View Details</button>
+</div>
+</div>
+<!-- Property Card 3 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20penthouse%20apartment%20building%20with%20modern%20glass%20facade%2C%20high-rise%20architecture%2C%20urban%20setting%2C%20professional%20real%20estate%20photography%2C%20bright%20daylight%2C%20premium%20location%2C%20sophisticated%20design&width=400&height=300&seq=prop003&orientation=landscape" alt="Property" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 text-sm font-medium rounded-full">Featured</div>
+<div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-heart-line text-gray-600"></i>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<span class="text-2xl font-bold text-primary">₹2.8 Cr</span>
+<span class="text-sm text-gray-500">For Sale</span>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 mb-2">Sea View Penthouse</h3>
+<p class="text-gray-600 mb-4 flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+Marine Drive, South Mumbai, Maharashtra
+</p>
+<div class="flex items-center space-x-6 text-sm text-gray-600 mb-6">
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-hotel-bed-line"></i>
+</div>
+<span>2 Beds</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-drop-line"></i>
+</div>
+<span>2 Baths</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-ruler-line"></i>
+</div>
+<span>1,600 sqft</span>
+</div>
+</div>
+<button class="w-full bg-gray-900 text-white py-3 hover:bg-gray-800 transition-colors whitespace-nowrap !rounded-button">View Details</button>
+</div>
+</div>
+<!-- Property Card 4 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Cozy%20suburban%20house%20with%20white%20picket%20fence%2C%20traditional%20American%20architecture%2C%20beautiful%20front%20garden%2C%20professional%20real%20estate%20photography%2C%20bright%20daylight%2C%20family-friendly%20neighborhood%2C%20charming%20residential%20property&width=400&height=300&seq=prop004&orientation=landscape" alt="Property" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-heart-line text-gray-600"></i>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<span class="text-2xl font-bold text-primary">₹85 Lakh</span>
+<span class="text-sm text-gray-500">For Sale</span>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 mb-2">Ready to Move Villa</h3>
+<p class="text-gray-600 mb-4 flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+Whitefield, Bangalore, Karnataka
+</p>
+<div class="flex items-center space-x-6 text-sm text-gray-600 mb-6">
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-hotel-bed-line"></i>
+</div>
+<span>3 Beds</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-drop-line"></i>
+</div>
+<span>2 Baths</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-ruler-line"></i>
+</div>
+<span>2,100 sqft</span>
+</div>
+</div>
+<button class="w-full bg-gray-900 text-white py-3 hover:bg-gray-800 transition-colors whitespace-nowrap !rounded-button">View Details</button>
+</div>
+</div>
+<!-- Property Card 5 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Modern%20studio%20apartment%20with%20large%20windows%2C%20minimalist%20interior%20design%2C%20city%20view%2C%20professional%20real%20estate%20photography%2C%20bright%20natural%20lighting%2C%20contemporary%20living%20space%2C%20urban%20lifestyle&width=400&height=300&seq=prop005&orientation=landscape" alt="Property" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-heart-line text-gray-600"></i>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<span class="text-2xl font-bold text-primary">₹28,000/mo</span>
+<span class="text-sm text-gray-500">For Rent</span>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 mb-2">Modern 2BHK Flat</h3>
+<p class="text-gray-600 mb-4 flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+Koramangala, Bangalore, Karnataka
+</p>
+<div class="flex items-center space-x-6 text-sm text-gray-600 mb-6">
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-hotel-bed-line"></i>
+</div>
+<span>2 BHK</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-drop-line"></i>
+</div>
+<span>2 Bath</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-ruler-line"></i>
+</div>
+<span>1,150 sqft</span>
+</div>
+</div>
+<button class="w-full bg-gray-900 text-white py-3 hover:bg-gray-800 transition-colors whitespace-nowrap !rounded-button">View Details</button>
+</div>
+</div>
+<!-- Property Card 6 -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Spacious%20colonial%20house%20with%20brick%20exterior%2C%20traditional%20architecture%2C%20mature%20trees%2C%20professional%20real%20estate%20photography%2C%20bright%20daylight%2C%20established%20neighborhood%2C%20classic%20American%20home%20design&width=400&height=300&seq=prop006&orientation=landscape" alt="Property" class="w-full h-64 object-cover object-top">
+<div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 text-sm font-medium rounded-full">Featured</div>
+<div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-heart-line text-gray-600"></i>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<span class="text-2xl font-bold text-primary">₹1.8 Cr</span>
+<span class="text-sm text-gray-500">For Sale</span>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 mb-2">Luxury Independent House</h3>
+<p class="text-gray-600 mb-4 flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+Vasant Vihar, New Delhi, Delhi
+</p>
+<div class="flex items-center space-x-6 text-sm text-gray-600 mb-6">
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-hotel-bed-line"></i>
+</div>
+<span>5 Beds</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-drop-line"></i>
+</div>
+<span>4 Baths</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-ruler-line"></i>
+</div>
+<span>3,500 sqft</span>
+</div>
+</div>
+<button class="w-full bg-gray-900 text-white py-3 hover:bg-gray-800 transition-colors whitespace-nowrap !rounded-button">View Details</button>
+</div>
+</div>
+</div>
+<div class="text-center mt-12">
+<button class="bg-primary text-white px-8 py-3 hover:bg-secondary transition-colors whitespace-nowrap !rounded-button">View All Properties</button>
+</div>
+</div>
+</section>
+<!-- Interactive Map Section -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Explore Properties by Location</h2>
+<p class="text-xl text-gray-600 max-w-2xl mx-auto">Find properties in your preferred neighborhoods with our interactive map</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Filters Sidebar -->
+<div class="lg:w-1/4 space-y-6">
+<div class="bg-white rounded-lg shadow-lg p-6">
+<h3 class="text-lg font-semibold text-gray-900 mb-4">Search Filters</h3>
+<!-- Property Type -->
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Property Type</label>
+<div class="relative">
+<button class="w-full bg-gray-50 border border-gray-200 text-gray-700 px-4 py-3 text-left flex items-center justify-between whitespace-nowrap !rounded-button">
+<span>All Types</span>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</button>
+</div>
+</div>
+<!-- Price Range -->
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Price Range</label>
+<div class="space-y-3">
+<div class="flex space-x-2">
+<input type="text" placeholder="Min Price" class="flex-1 bg-gray-50 border border-gray-200 px-3 py-2 text-sm !rounded-button">
+<input type="text" placeholder="Max Price" class="flex-1 bg-gray-50 border border-gray-200 px-3 py-2 text-sm !rounded-button">
+</div>
+<div class="relative">
+<input type="range" min="0" max="2000000" value="500000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider">
+</div>
+</div>
+</div>
+<!-- Bedrooms -->
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Bedrooms</label>
+<div class="flex space-x-2">
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">Any</button>
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">1+</button>
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">2+</button>
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">3+</button>
+</div>
+</div>
+<!-- Bathrooms -->
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Bathrooms</label>
+<div class="flex space-x-2">
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">Any</button>
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">1+</button>
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">2+</button>
+<button class="flex-1 py-2 text-sm border border-gray-200 hover:border-primary hover:text-primary transition-colors whitespace-nowrap !rounded-button">3+</button>
+</div>
+</div>
+<!-- Square Footage -->
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Square Footage</label>
+<div class="space-y-3">
+<div class="flex space-x-2">
+<input type="text" placeholder="Min sqft" class="flex-1 bg-gray-50 border border-gray-200 px-3 py-2 text-sm !rounded-button">
+<input type="text" placeholder="Max sqft" class="flex-1 bg-gray-50 border border-gray-200 px-3 py-2 text-sm !rounded-button">
+</div>
+</div>
+</div>
+<!-- Amenities -->
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Amenities</label>
+<div class="space-y-2">
+<label class="flex items-center">
+<div class="custom-checkbox">
+<input type="checkbox" class="hidden">
+<div class="checkbox-display w-4 h-4 border-2 border-gray-300 rounded flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded hidden"></div>
+</div>
+</div>
+<span class="ml-2 text-sm text-gray-700">Swimming Pool</span>
+</label>
+<label class="flex items-center">
+<div class="custom-checkbox">
+<input type="checkbox" class="hidden">
+<div class="checkbox-display w-4 h-4 border-2 border-gray-300 rounded flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded hidden"></div>
+</div>
+</div>
+<span class="ml-2 text-sm text-gray-700">Garage</span>
+</label>
+<label class="flex items-center">
+<div class="custom-checkbox">
+<input type="checkbox" class="hidden">
+<div class="checkbox-display w-4 h-4 border-2 border-gray-300 rounded flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded hidden"></div>
+</div>
+</div>
+<span class="ml-2 text-sm text-gray-700">Garden</span>
+</label>
+</div>
+</div>
+<div class="space-y-3">
+<button class="w-full bg-primary text-white py-3 hover:bg-secondary transition-colors whitespace-nowrap !rounded-button">Apply Filters</button>
+<button class="w-full border border-gray-300 text-gray-700 py-3 hover:bg-gray-50 transition-colors whitespace-nowrap !rounded-button">Reset Filters</button>
+</div>
+</div>
+</div>
+<!-- Map Container -->
+<div class="lg:w-3/4">
+<div class="bg-white rounded-lg shadow-lg overflow-hidden">
+<div class="p-4 border-b border-gray-200 flex items-center justify-between">
+<h3 class="text-lg font-semibold text-gray-900">Property Locations</h3>
+<div class="flex space-x-2">
+<button class="px-4 py-2 bg-primary text-white text-sm hover:bg-secondary transition-colors whitespace-nowrap !rounded-button">Map View</button>
+<button class="px-4 py-2 border border-gray-300 text-gray-700 text-sm hover:bg-gray-50 transition-colors whitespace-nowrap !rounded-button">List View</button>
+</div>
+</div>
+<div class="h-96 bg-center bg-cover overflow-hidden" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png');">
+<!-- Map markers would be positioned absolutely here -->
+<div class="relative w-full h-full">
+<!-- Sample markers -->
+<div class="absolute top-1/4 left-1/3 transform -translate-x-1/2 -translate-y-1/2">
+<div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shadow-lg cursor-pointer hover:bg-secondary transition-colors">$850K</div>
+</div>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+<div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shadow-lg cursor-pointer hover:bg-secondary transition-colors">$675K</div>
+</div>
+<div class="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2">
+<div class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shadow-lg cursor-pointer hover:bg-secondary transition-colors">$1.2M</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Client Testimonials -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
+<p class="text-xl text-gray-600 max-w-2xl mx-auto">Read testimonials from satisfied customers who found their dream homes with us</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-white rounded-lg shadow-lg p-8">
+<div class="flex items-center mb-4">
+<div class="flex text-yellow-400">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+<p class="text-gray-600 mb-6">"HomeFinder India helped us find our perfect 3BHK apartment in Mumbai. The entire process was transparent and hassle-free. Their team guided us through every step, from documentation to home loans. Highly recommended!"</p>
+<div class="flex items-center">
+<img src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20happy%20Indian%20woman%20in%20her%2030s%20with%20black%20hair%2C%20smiling%20warmly%2C%20modern%20Indian%20attire%2C%20clean%20white%20background%2C%20professional%20portrait%20photography%20style%2C%20confident%20and%20friendly%20expression&width=60&height=60&seq=client001&orientation=squarish" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+<div>
+<h4 class="font-semibold text-gray-900">Priya Sharma</h4>
+<p class="text-sm text-gray-600">Mumbai, Maharashtra</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-white rounded-lg shadow-lg p-8">
+<div class="flex items-center mb-4">
+<div class="flex text-yellow-400">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+<p class="text-gray-600 mb-6">"We were searching for a villa in Gurgaon for months. HomeFinder India's property experts understood our requirements perfectly and showed us properties that matched our budget and preferences. Excellent service!"</p>
+<div class="flex items-center">
+<img src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20confident%20Indian%20man%20in%20his%2040s%20with%20dark%20hair%2C%20smiling%2C%20formal%20shirt%2C%20clean%20white%20background%2C%20professional%20portrait%20photography%20style%2C%20trustworthy%20and%20friendly%20expression&width=60&height=60&seq=client002&orientation=squarish" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+<div>
+<h4 class="font-semibold text-gray-900">Rajesh Gupta</h4>
+<p class="text-sm text-gray-600">Gurgaon, Haryana</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-white rounded-lg shadow-lg p-8">
+<div class="flex items-center mb-4">
+<div class="flex text-yellow-400">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+<p class="text-gray-600 mb-6">"As a first-time home buyer, I was confused about the entire process. HomeFinder India's team explained everything clearly, helped with home loan procedures, and even assisted with legal documentation. Thank you for making my dream come true!"</p>
+<div class="flex items-center">
+<img src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20young%20Indian%20professional%20woman%20in%20her%20late%2020s%20with%20black%20hair%2C%20smiling%20warmly%2C%20modern%20business%20attire%2C%20clean%20white%20background%2C%20professional%20portrait%20photography%20style%2C%20approachable%20and%20confident%20expression&width=60&height=60&seq=client003&orientation=squarish" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+<div>
+<h4 class="font-semibold text-gray-900">Anita Patel</h4>
+<p class="text-sm text-gray-600">Bangalore, Karnataka</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+<p class="text-xl text-gray-600 max-w-2xl mx-auto">Comprehensive real estate solutions tailored to your needs</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Service 1 -->
+<div class="text-center">
+<div class="bg-primary bg-opacity-10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+<div class="w-10 h-10 flex items-center justify-center text-primary text-2xl">
+<i class="ri-home-line"></i>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-4">Property Buying</h3>
+<p class="text-gray-600">Find your perfect home with our extensive property database and expert guidance throughout the buying process.</p>
+</div>
+<!-- Service 2 -->
+<div class="text-center">
+<div class="bg-primary bg-opacity-10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+<div class="w-10 h-10 flex items-center justify-center text-primary text-2xl">
+<i class="ri-money-dollar-circle-line"></i>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-4">Property Selling</h3>
+<p class="text-gray-600">Maximize your property's value with our professional marketing strategies and experienced sales team.</p>
+</div>
+<!-- Service 3 -->
+<div class="text-center">
+<div class="bg-primary bg-opacity-10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+<div class="w-10 h-10 flex items-center justify-center text-primary text-2xl">
+<i class="ri-key-line"></i>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-4">Property Rental</h3>
+<p class="text-gray-600">Discover rental properties that match your lifestyle and budget with flexible lease terms.</p>
+</div>
+<!-- Service 4 -->
+<div class="text-center">
+<div class="bg-primary bg-opacity-10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+<div class="w-10 h-10 flex items-center justify-center text-primary text-2xl">
+<i class="ri-settings-line"></i>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-4">Property Management</h3>
+<p class="text-gray-600">Comprehensive property management services to maximize your investment returns and minimize hassles.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Inquiry Form -->
+<!-- Property Calculator Section -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Home Loan Calculator</h2>
+<p class="text-xl text-gray-600 max-w-2xl mx-auto">Calculate your monthly EMI and plan your home purchase budget</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div class="bg-white rounded-lg shadow-lg p-8">
+<h3 class="text-xl font-semibold text-gray-900 mb-6">Loan Calculator</h3>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Loan Amount (₹)</label>
+<input type="number" id="loanAmount" value="5000000" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 !rounded-button">
+<input type="range" id="loanSlider" min="1000000" max="10000000" value="5000000" class="w-full mt-2">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Interest Rate (%)</label>
+<input type="number" id="interestRate" value="8.5" step="0.1" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 !rounded-button">
+<input type="range" id="rateSlider" min="6" max="15" value="8.5" step="0.1" class="w-full mt-2">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Loan Term (Years)</label>
+<input type="number" id="loanTerm" value="20" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 !rounded-button">
+<input type="range" id="termSlider" min="5" max="30" value="20" class="w-full mt-2">
+</div>
+</div>
+</div>
+<div class="bg-white rounded-lg shadow-lg p-8">
+<h3 class="text-xl font-semibold text-gray-900 mb-6">EMI Breakdown</h3>
+<div class="space-y-6">
+<div class="text-center p-6 bg-primary bg-opacity-10 rounded-lg">
+<div class="text-3xl font-bold text-primary mb-2" id="monthlyEMI">₹41,822</div>
+<div class="text-gray-600">Monthly EMI</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="text-center p-4 border border-gray-200 rounded-lg">
+<div class="text-xl font-semibold text-gray-900" id="totalInterest">₹50,37,280</div>
+<div class="text-sm text-gray-600">Total Interest</div>
+</div>
+<div class="text-center p-4 border border-gray-200 rounded-lg">
+<div class="text-xl font-semibold text-gray-900" id="totalAmount">₹1,00,37,280</div>
+<div class="text-sm text-gray-600">Total Amount</div>
+</div>
+</div>
+<div class="mt-6">
+<canvas id="emiChart" width="300" height="200"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Property Comparison Tool -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Compare Properties</h2>
+<p class="text-xl text-gray-600 max-w-2xl mx-auto">Compare multiple properties side by side to make an informed decision</p>
+</div>
+<div class="bg-white rounded-lg shadow-lg overflow-hidden">
+<div class="p-6 border-b border-gray-200">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-semibold text-gray-900">Property Comparison</h3>
+<button id="clearComparison" class="text-primary hover:text-secondary transition-colors">Clear All</button>
+</div>
+</div>
+<div id="comparisonTable" class="overflow-x-auto">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<td class="px-6 py-4 text-sm font-medium text-gray-700">Feature</td>
+<td class="px-6 py-4 text-center">
+<button class="add-property-btn border-2 border-dashed border-gray-300 rounded-lg p-8 w-full hover:border-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center mx-auto mb-2 text-gray-400">
+<i class="ri-add-line text-xl"></i>
+</div>
+<span class="text-sm text-gray-500">Add Property</span>
+</button>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="add-property-btn border-2 border-dashed border-gray-300 rounded-lg p-8 w-full hover:border-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center mx-auto mb-2 text-gray-400">
+<i class="ri-add-line text-xl"></i>
+</div>
+<span class="text-sm text-gray-500">Add Property</span>
+</button>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="add-property-btn border-2 border-dashed border-gray-300 rounded-lg p-8 w-full hover:border-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center mx-auto mb-2 text-gray-400">
+<i class="ri-add-line text-xl"></i>
+</div>
+<span class="text-sm text-gray-500">Add Property</span>
+</button>
+</td>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200">
+<tr><td class="px-6 py-4 text-sm text-gray-600">Price</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td></tr>
+<tr><td class="px-6 py-4 text-sm text-gray-600">Bedrooms</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td></tr>
+<tr><td class="px-6 py-4 text-sm text-gray-600">Bathrooms</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td></tr>
+<tr><td class="px-6 py-4 text-sm text-gray-600">Square Feet</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td></tr>
+<tr><td class="px-6 py-4 text-sm text-gray-600">Location</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td><td class="px-6 py-4 text-center">-</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Chat Widget -->
+<div id="chatWidget" class="fixed bottom-6 right-6 z-40">
+<div id="chatButton" class="bg-primary text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg cursor-pointer hover:bg-secondary transition-all transform hover:scale-105">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-chat-3-line text-xl"></i>
+</div>
+</div>
+<div id="chatBox" class="hidden absolute bottom-20 right-0 w-80 bg-white rounded-lg shadow-2xl border border-gray-200">
+<div class="bg-primary text-white p-4 rounded-t-lg flex items-center justify-between">
+<h4 class="font-semibold">Chat with Expert</h4>
+<button id="closeChat" class="w-6 h-6 flex items-center justify-center hover:bg-white hover:bg-opacity-20 rounded">
+<i class="ri-close-line"></i>
+</button>
+</div>
+<div id="chatMessages" class="h-64 p-4 overflow-y-auto space-y-3">
+<div class="flex">
+<div class="bg-gray-100 rounded-lg p-3 max-w-xs">
+<p class="text-sm text-gray-800">Hello! I'm here to help you find your perfect property. How can I assist you today?</p>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-gray-200">
+<div class="flex space-x-2">
+<input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm">
+<button id="sendMessage" class="bg-primary text-white rounded-lg px-4 py-2 hover:bg-secondary transition-colors">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-send-plane-line"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Get In Touch Form -->
+<section class="py-20 bg-gray-900">
+<div class="max-w-4xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-white mb-4">Get In Touch</h2>
+<p class="text-xl text-gray-300 max-w-2xl mx-auto">Ready to find your dream property? Contact our expert team for personalized assistance.</p>
+</div>
+<div class="bg-white rounded-lg shadow-2xl p-8">
+<form id="contactForm" class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+<input type="text" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 placeholder-gray-400 !rounded-button" placeholder="Enter your first name">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+<input type="text" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 placeholder-gray-400 !rounded-button" placeholder="Enter your last name">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+<input type="email" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 placeholder-gray-400 !rounded-button" placeholder="Enter your email">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+<input type="tel" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 placeholder-gray-400 !rounded-button" placeholder="Enter your phone number">
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Property Interest</label>
+<div class="relative">
+<button type="button" class="w-full bg-gray-50 border border-gray-200 text-gray-700 px-4 py-3 text-left flex items-center justify-between whitespace-nowrap !rounded-button">
+<span>Select property type</span>
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-arrow-down-s-line text-gray-400"></i>
+</div>
+</button>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Preferred Contact Method</label>
+<div class="flex space-x-6">
+<label class="flex items-center">
+<div class="custom-radio">
+<input type="radio" name="contact-method" value="email" class="hidden">
+<div class="radio-display w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded-full hidden"></div>
+</div>
+</div>
+<span class="ml-2 text-gray-700">Email</span>
+</label>
+<label class="flex items-center">
+<div class="custom-radio">
+<input type="radio" name="contact-method" value="phone" class="hidden">
+<div class="radio-display w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded-full hidden"></div>
+</div>
+</div>
+<span class="ml-2 text-gray-700">Phone</span>
+</label>
+<label class="flex items-center">
+<div class="custom-radio">
+<input type="radio" name="contact-method" value="both" class="hidden">
+<div class="radio-display w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded-full hidden"></div>
+</div>
+</div>
+<span class="ml-2 text-gray-700">Both</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+<textarea rows="5" class="w-full bg-gray-50 border border-gray-200 px-4 py-3 text-gray-700 placeholder-gray-400 resize-none !rounded-button" placeholder="Tell us about your property needs and preferences..."></textarea>
+</div>
+<div class="flex items-center">
+<div class="custom-checkbox">
+<input type="checkbox" class="hidden">
+<div class="checkbox-display w-5 h-5 border-2 border-gray-300 rounded flex items-center justify-center">
+<div class="w-3 h-3 bg-primary rounded hidden"></div>
+</div>
+</div>
+<span class="ml-3 text-sm text-gray-600">I agree to receive marketing communications and updates about new properties</span>
+</div>
+<button type="submit" class="w-full bg-primary text-white py-4 text-lg font-semibold hover:bg-secondary transition-colors whitespace-nowrap !rounded-button">Send Message</button>
+</form>
+<div id="formSuccess" class="hidden mt-6 p-4 bg-green-100 text-green-800 rounded-lg">
+<div class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Thank you! Your message has been sent successfully. We'll contact you soon.</span>
+</div>
+</div>
+<div id="formError" class="hidden mt-6 p-4 bg-red-100 text-red-800 rounded-lg">
+<div class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-close-line"></i>
+</div>
+<span>Something went wrong. Please try again.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+<!-- Company Info -->
+<div>
+<div class="font-['Pacifico'] text-2xl text-primary mb-4">HomeFinder India</div>
+<p class="text-gray-300 mb-6">India's most trusted real estate platform. We help you find your dream home with complete transparency, expert guidance, and hassle-free transactions across major Indian cities.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-facebook-fill"></i>
+</div>
+</a>
+<a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-twitter-fill"></i>
+</div>
+</a>
+<a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-instagram-fill"></i>
+</div>
+</a>
+<a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-linkedin-fill"></i>
+</div>
+</a>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+<ul class="space-y-2">
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Properties</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Services</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Blog</a></li>
+</ul>
+</div>
+<!-- Services -->
+<div>
+<h3 class="text-lg font-semibold mb-4">Services</h3>
+<ul class="space-y-2">
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Property Buying</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Property Selling</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Property Rental</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Property Management</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Investment Consulting</a></li>
+<li><a href="#" class="text-gray-300 hover:text-white transition-colors">Market Analysis</a></li>
+</ul>
+</div>
+<!-- Contact Info -->
+<div>
+<h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+<div class="space-y-4">
+<div class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-3">
+<i class="ri-map-pin-line text-primary"></i>
+</div>
+<span class="text-gray-300">Office 402, Business Hub, Bandra Kurla Complex, Mumbai 400051</span>
+</div>
+<div class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-3">
+<i class="ri-phone-line text-primary"></i>
+</div>
+<span class="text-gray-300">+91 98765 43210</span>
+</div>
+<div class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-3">
+<i class="ri-mail-line text-primary"></i>
+</div>
+<span class="text-gray-300">contact@homefinderindia.com</span>
+</div>
+</div>
+<!-- Newsletter Signup -->
+<div class="mt-6">
+<h4 class="font-semibold mb-2">Newsletter</h4>
+<div class="flex">
+<input type="email" placeholder="Your email" class="flex-1 bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-white placeholder-gray-400 rounded-l-lg">
+<button class="bg-primary text-white px-4 py-2 text-sm hover:bg-secondary transition-colors rounded-r-lg whitespace-nowrap">Subscribe</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Footer -->
+<div class="border-t border-gray-800 pt-8">
+<div class="flex flex-col md:flex-row items-center justify-between">
+<p class="text-gray-400 text-sm mb-4 md:mb-0">&copy; 2024 HomeFinder India. All rights reserved.</p>
+<div class="flex space-x-6 text-sm">
+<a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+<a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+<a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<!-- Property Details Modal -->
+<div id="propertyModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+<div class="flex items-center justify-center min-h-screen p-4">
+<div class="bg-white rounded-lg max-w-4xl w-full max-h-screen overflow-y-auto">
+<div class="p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold text-gray-900">Property Details</h2>
+<button id="closeModal" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600">
+<i class="ri-close-line text-xl"></i>
+</button>
+</div>
+<!-- Property Image Gallery -->
+<div class="mb-6">
+<img src="https://readdy.ai/api/search-image?query=Luxury%20modern%20house%20interior%20with%20spacious%20living%20room%2C%20contemporary%20furniture%2C%20large%20windows%2C%20elegant%20design%2C%20professional%20real%20estate%20photography%2C%20bright%20natural%20lighting%2C%20premium%20residential%20property&width=800&height=400&seq=detail001&orientation=landscape" alt="Property Interior" class="w-full h-80 object-cover rounded-lg">
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Property Information -->
+<div class="lg:col-span-2">
+<div class="mb-6">
+<div class="flex items-center justify-between mb-4">
+<span class="text-3xl font-bold text-primary">₹1.2 Cr</span>
+<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">For Sale</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-900 mb-2">Premium 3BHK Apartment</h3>
+<p class="text-gray-600 flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2">
+<i class="ri-map-pin-line text-gray-400"></i>
+</div>
+Bandra West, Mumbai, Maharashtra 400050
+</p>
+</div>
+<!-- Property Features -->
+<div class="grid grid-cols-4 gap-4 mb-6">
+<div class="text-center p-4 bg-gray-50 rounded-lg">
+<div class="w-8 h-8 flex items-center justify-center mx-auto mb-2 text-primary">
+<i class="ri-hotel-bed-line text-xl"></i>
+</div>
+<div class="text-lg font-semibold text-gray-900">4</div>
+<div class="text-sm text-gray-600">Bedrooms</div>
+</div>
+<div class="text-center p-4 bg-gray-50 rounded-lg">
+<div class="w-8 h-8 flex items-center justify-center mx-auto mb-2 text-primary">
+<i class="ri-drop-line text-xl"></i>
+</div>
+<div class="text-lg font-semibold text-gray-900">3</div>
+<div class="text-sm text-gray-600">Bathrooms</div>
+</div>
+<div class="text-center p-4 bg-gray-50 rounded-lg">
+<div class="w-8 h-8 flex items-center justify-center mx-auto mb-2 text-primary">
+<i class="ri-ruler-line text-xl"></i>
+</div>
+<div class="text-lg font-semibold text-gray-900">2,800</div>
+<div class="text-sm text-gray-600">Sq Ft</div>
+</div>
+<div class="text-center p-4 bg-gray-50 rounded-lg">
+<div class="w-8 h-8 flex items-center justify-center mx-auto mb-2 text-primary">
+<i class="ri-car-line text-xl"></i>
+</div>
+<div class="text-lg font-semibold text-gray-900">2</div>
+<div class="text-sm text-gray-600">Garage</div>
+</div>
+</div>
+<!-- Property Description -->
+<div class="mb-6">
+<h4 class="text-lg font-semibold text-gray-900 mb-3">Description</h4>
+<p class="text-gray-600">This stunning modern family home offers the perfect blend of luxury and comfort. Featuring an open-concept design with high ceilings, premium finishes, and abundant natural light throughout. The gourmet kitchen boasts top-of-the-line appliances and a large island perfect for entertaining. The master suite includes a walk-in closet and spa-like bathroom. Additional amenities include a private backyard with pool, two-car garage, and smart home technology.</p>
+</div>
+<!-- Amenities -->
+<div>
+<h4 class="text-lg font-semibold text-gray-900 mb-3">Amenities</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2 text-green-500">
+<i class="ri-check-line"></i>
+</div>
+<span class="text-gray-600">Swimming Pool</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2 text-green-500">
+<i class="ri-check-line"></i>
+</div>
+<span class="text-gray-600">Garden</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2 text-green-500">
+<i class="ri-check-line"></i>
+</div>
+<span class="text-gray-600">Air Conditioning</span>
+</div>
+<div class="flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-2 text-green-500">
+<i class="ri-check-line"></i>
+</div>
+<span class="text-gray-600">Security System</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact Form -->
+<div>
+<div class="bg-gray-50 rounded-lg p-6">
+<h4 class="text-lg font-semibold text-gray-900 mb-4">Schedule a Viewing</h4>
+<form class="space-y-4">
+<div>
+<input type="text" placeholder="Your Name" class="w-full bg-white border border-gray-200 px-4 py-3 text-sm !rounded-button">
+</div>
+<div>
+<input type="email" placeholder="Email Address" class="w-full bg-white border border-gray-200 px-4 py-3 text-sm !rounded-button">
+</div>
+<div>
+<input type="tel" placeholder="Phone Number" class="w-full bg-white border border-gray-200 px-4 py-3 text-sm !rounded-button">
+</div>
+<div>
+<textarea rows="3" placeholder="Message" class="w-full bg-white border border-gray-200 px-4 py-3 text-sm resize-none !rounded-button"></textarea>
+</div>
+<button type="submit" class="w-full bg-primary text-white py-3 hover:bg-secondary transition-colors whitespace-nowrap !rounded-button">Request Viewing</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script id="checkbox-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const checkboxes = document.querySelectorAll('.custom-checkbox');
+checkboxes.forEach(checkbox => {
+const input = checkbox.querySelector('input[type="checkbox"]');
+const display = checkbox.querySelector('.checkbox-display');
+const indicator = display.querySelector('div');
+checkbox.addEventListener('click', function() {
+input.checked = !input.checked;
+if (input.checked) {
+display.classList.add('border-primary');
+indicator.classList.remove('hidden');
+} else {
+display.classList.remove('border-primary');
+indicator.classList.add('hidden');
+}
+});
+});
+});
+</script>
+<script id="radio-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const radioGroups = {};
+const radios = document.querySelectorAll('.custom-radio');
+radios.forEach(radio => {
+const input = radio.querySelector('input[type="radio"]');
+const display = radio.querySelector('.radio-display');
+const indicator = display.querySelector('div');
+const groupName = input.name;
+if (!radioGroups[groupName]) {
+radioGroups[groupName] = [];
+}
+radioGroups[groupName].push({ radio, input, display, indicator });
+radio.addEventListener('click', function() {
+radioGroups[groupName].forEach(item => {
+item.input.checked = false;
+item.display.classList.remove('border-primary');
+item.indicator.classList.add('hidden');
+});
+input.checked = true;
+display.classList.add('border-primary');
+indicator.classList.remove('hidden');
+});
+});
+});
+</script>
+<script id="modal-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const modal = document.getElementById('propertyModal');
+const closeModal = document.getElementById('closeModal');
+document.querySelectorAll('button').forEach(button => {
+if (button.textContent.includes('View Details')) {
+button.addEventListener('click', function() {
+modal.classList.remove('hidden');
+document.body.style.overflow = 'hidden';
+});
+}
+});
+closeModal.addEventListener('click', function() {
+modal.classList.add('hidden');
+document.body.style.overflow = 'auto';
+});
+modal.addEventListener('click', function(e) {
+if (e.target === modal) {
+modal.classList.add('hidden');
+document.body.style.overflow = 'auto';
+}
+});
+});
+</script>
+<script id="range-slider-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const sliders = document.querySelectorAll('input[type="range"]');
+sliders.forEach(slider => {
+slider.addEventListener('input', function() {
+const value = parseInt(this.value);
+const formattedValue = value.toLocaleString();
+console.log('Price range updated:', formattedValue);
+});
+});
+});
+</script>
+<script id="emi-calculator-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const loanAmount = document.getElementById('loanAmount');
+const loanSlider = document.getElementById('loanSlider');
+const interestRate = document.getElementById('interestRate');
+const rateSlider = document.getElementById('rateSlider');
+const loanTerm = document.getElementById('loanTerm');
+const termSlider = document.getElementById('termSlider');
+const monthlyEMI = document.getElementById('monthlyEMI');
+const totalInterest = document.getElementById('totalInterest');
+const totalAmount = document.getElementById('totalAmount');
+function syncInputs() {
+loanAmount.value = loanSlider.value;
+interestRate.value = rateSlider.value;
+loanTerm.value = termSlider.value;
+calculateEMI();
+}
+function calculateEMI() {
+const P = parseFloat(loanAmount.value);
+const r = parseFloat(interestRate.value) / 100 / 12;
+const n = parseFloat(loanTerm.value) * 12;
+if (P && r && n) {
+const emi = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+const totalPayment = emi * n;
+const totalInterestPayment = totalPayment - P;
+monthlyEMI.textContent = '₹' + Math.round(emi).toLocaleString();
+totalAmount.textContent = '₹' + Math.round(totalPayment).toLocaleString();
+totalInterest.textContent = '₹' + Math.round(totalInterestPayment).toLocaleString();
+}
+}
+loanSlider.addEventListener('input', syncInputs);
+rateSlider.addEventListener('input', syncInputs);
+termSlider.addEventListener('input', syncInputs);
+loanAmount.addEventListener('input', function() {
+loanSlider.value = this.value;
+calculateEMI();
+});
+interestRate.addEventListener('input', function() {
+rateSlider.value = this.value;
+calculateEMI();
+});
+loanTerm.addEventListener('input', function() {
+termSlider.value = this.value;
+calculateEMI();
+});
+calculateEMI();
+});
+</script>
+<script id="chat-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const chatButton = document.getElementById('chatButton');
+const chatBox = document.getElementById('chatBox');
+const closeChat = document.getElementById('closeChat');
+const chatInput = document.getElementById('chatInput');
+const sendMessage = document.getElementById('sendMessage');
+const chatMessages = document.getElementById('chatMessages');
+chatButton.addEventListener('click', function() {
+chatBox.classList.toggle('hidden');
+});
+closeChat.addEventListener('click', function() {
+chatBox.classList.add('hidden');
+});
+function addMessage(message, isUser = false) {
+const messageDiv = document.createElement('div');
+messageDiv.className = `flex ${isUser ? 'justify-end' : ''}`;
+messageDiv.innerHTML = `
+<div class="${isUser ? 'bg-primary text-white' : 'bg-gray-100'} rounded-lg p-3 max-w-xs">
+<p class="text-sm ${isUser ? 'text-white' : 'text-gray-800'}">${message}</p>
+</div>
+`;
+chatMessages.appendChild(messageDiv);
+chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+function sendChatMessage() {
+const message = chatInput.value.trim();
+if (message) {
+addMessage(message, true);
+chatInput.value = '';
+setTimeout(() => {
+const responses = [
+'Thank you for your inquiry! Let me help you find the perfect property.',
+'I can show you properties in your preferred location. What area are you looking for?',
+'Would you like to see our latest listings or do you have specific requirements?',
+'I can arrange a property viewing for you. What time works best?'
+];
+const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+addMessage(randomResponse);
+}, 1000);
+}
+}
+sendMessage.addEventListener('click', sendChatMessage);
+chatInput.addEventListener('keypress', function(e) {
+if (e.key === 'Enter') {
+sendChatMessage();
+}
+});
+});
+</script>
+<script id="city-markers-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const cityMarkers = document.querySelectorAll('.city-marker');
+cityMarkers.forEach(marker => {
+marker.addEventListener('click', function() {
+const city = this.dataset.city;
+const properties = this.dataset.properties;
+const tooltip = document.createElement('div');
+tooltip.className = 'absolute bg-white rounded-lg shadow-lg p-4 border border-gray-200 z-50';
+tooltip.style.left = '50%';
+tooltip.style.top = '-80px';
+tooltip.style.transform = 'translateX(-50%)';
+tooltip.innerHTML = `
+<h4 class="font-semibold text-gray-900">${city}</h4>
+<p class="text-sm text-gray-600">${properties} Properties Available</p>
+<div class="text-xs text-primary mt-1">Click to explore</div>
+`;
+this.style.position = 'relative';
+this.appendChild(tooltip);
+setTimeout(() => {
+if (tooltip.parentNode) {
+tooltip.parentNode.removeChild(tooltip);
+}
+}, 3000);
+});
+});
+});
+</script>
+<script id="form-submission-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+const formError = document.getElementById('formError');
+contactForm.addEventListener('submit', function(e) {
+e.preventDefault();
+formSuccess.classList.add('hidden');
+formError.classList.add('hidden');
+setTimeout(() => {
+if (Math.random() > 0.1) {
+formSuccess.classList.remove('hidden');
+contactForm.reset();
+} else {
+formError.classList.remove('hidden');
+}
+}, 1000);
+});
+});
+</script>
+</body>
+</html>
